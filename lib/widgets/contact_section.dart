@@ -252,7 +252,7 @@ class _ContactSectionState extends State<ContactSection>
 
                     // App Version
                     Text(
-                      'v1.0.0',
+                      'v1.0.2',
                       style: GoogleFonts.inter(
                         color: CustomColors.textMuted.withOpacity(0.7),
                         fontSize: 11,
