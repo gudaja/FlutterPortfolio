@@ -3,20 +3,19 @@
     "short_name": "u#-dev",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#6AE99F",
-    "theme_color": "#6AE99F",
-    "description": "Hello I'm u# I'm developing mobile,frontend and backend applicationa",
-    "orientation": "portrait-primary",
+    "background_color": "#0B0E11",
+    "theme_color": "#0B0E11",
+    "description": "Łukasz Górkiewicz — software engineer. Flutter, Go, C++, Linux and embedded.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
-            "src": "icons/Icon-192.png",
+            "src": "icons/icon-192.png",
             "sizes": "192x192",
             "type": "image/png"
-        }
-        ,
+        },
         {
-            "src": "icons/Icon-512.png",
+            "src": "icons/icon-512.png",
             "sizes": "512x512",
             "type": "image/png"
         }

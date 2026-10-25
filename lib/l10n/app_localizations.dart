@@ -63,7 +63,7 @@ import 'app_localizations_pl.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,329 +86,167 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('pl')
+    Locale('pl'),
   ];
 
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Portfolio'**
+  /// **'u#-dev · Łukasz Górkiewicz'**
   String get appTitle;
 
-  /// No description provided for @hello.
+  /// No description provided for @heroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hello! 👋'**
-  String get hello;
-
-  /// No description provided for @iAm.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m [U#-dev]'**
-  String get iAm;
-
-  /// No description provided for @flutterDeveloper.
-  ///
-  /// In en, this message translates to:
-  /// **'Flutter Developer'**
-  String get flutterDeveloper;
-
-  /// No description provided for @mobileAppCreator.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile App Creator'**
-  String get mobileAppCreator;
-
-  /// No description provided for @uiUxEnthusiast.
-  ///
-  /// In en, this message translates to:
-  /// **'Linux Enthusiast'**
-  String get uiUxEnthusiast;
+  /// **'I build software from firmware to frontend'**
+  String get heroTitle;
 
   /// No description provided for @heroDescription.
   ///
   /// In en, this message translates to:
-  /// **'Passion meets code. I create modern mobile applications that combine excellent design with functionality.'**
+  /// **'Łukasz Górkiewicz — software engineer from Kraków. Flutter apps, Go services, live video over RTSP and WebRTC, C++ and embedded Linux on real hardware.'**
   String get heroDescription;
 
-  /// No description provided for @viewProjects.
+  /// No description provided for @remoteOpen.
   ///
   /// In en, this message translates to:
-  /// **'View Projects'**
-  String get viewProjects;
+  /// **'open'**
+  String get remoteOpen;
 
-  /// No description provided for @contactMe.
+  /// No description provided for @uptimeYears.
   ///
   /// In en, this message translates to:
-  /// **'Contact Me'**
-  String get contactMe;
+  /// **'{years} years shipping code'**
+  String uptimeYears(int years);
 
-  /// No description provided for @findMeOnline.
+  /// No description provided for @aboutText.
   ///
   /// In en, this message translates to:
-  /// **'Find me online'**
-  String get findMeOnline;
+  /// **'I like the whole stack, down to the metal: a Flutter UI on a touchscreen, a Go service behind it, and C++ firmware talking to the sensors. I care about fast startup, small binaries and code that the next person can read.'**
+  String get aboutText;
 
-  /// No description provided for @home.
+  /// No description provided for @stackColumnName.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
-  String get home;
+  /// **'name'**
+  String get stackColumnName;
 
-  /// No description provided for @about.
+  /// No description provided for @stackColumnSince.
   ///
   /// In en, this message translates to:
-  /// **'About'**
-  String get about;
+  /// **'since'**
+  String get stackColumnSince;
 
-  /// No description provided for @skills.
+  /// No description provided for @stackColumnWhat.
   ///
   /// In en, this message translates to:
-  /// **'Skills'**
-  String get skills;
+  /// **'what I do with it'**
+  String get stackColumnWhat;
 
-  /// No description provided for @interests.
+  /// No description provided for @stackFlutter.
   ///
   /// In en, this message translates to:
-  /// **'Interests'**
-  String get interests;
+  /// **'Cross-platform apps: iOS, Android, web, desktop and embedded Linux screens'**
+  String get stackFlutter;
 
-  /// No description provided for @contact.
+  /// No description provided for @stackCpp.
   ///
   /// In en, this message translates to:
-  /// **'Contact'**
-  String get contact;
+  /// **'Performance-critical and system code, embedded targets'**
+  String get stackCpp;
 
-  /// No description provided for @aboutMe.
+  /// No description provided for @stackGo.
   ///
   /// In en, this message translates to:
-  /// **'About Me'**
-  String get aboutMe;
+  /// **'Microservices, backend APIs, concurrent pipelines'**
+  String get stackGo;
 
-  /// No description provided for @aboutDescription.
+  /// No description provided for @stackVideo.
   ///
   /// In en, this message translates to:
-  /// **'I\'m a passionate Flutter developer who loves creating beautiful and functional mobile applications. With experience in cross-platform development, I focus on delivering high-quality solutions that provide excellent user experience.'**
-  String get aboutDescription;
+  /// **'Live video: RTSP cameras, WebRTC (STUN/TURN, signaling), go2rtc'**
+  String get stackVideo;
 
-  /// No description provided for @mySkills.
+  /// No description provided for @stackLinux.
   ///
   /// In en, this message translates to:
-  /// **'My Skills'**
-  String get mySkills;
+  /// **'System administration, shell tooling, servers, Docker'**
+  String get stackLinux;
 
-  /// No description provided for @years.
+  /// No description provided for @stackEmbedded.
   ///
   /// In en, this message translates to:
-  /// **'years'**
-  String get years;
+  /// **'Microcontrollers, IoT devices, real-time systems, firmware'**
+  String get stackEmbedded;
 
-  /// No description provided for @experience.
+  /// No description provided for @projectVideo.
   ///
   /// In en, this message translates to:
-  /// **'experience'**
-  String get experience;
+  /// **'Real-time video in a Flutter app for Android and Linux: WebRTC with STOMP/WebSocket signaling, STUN/TURN and a cloud relay, plus RTSP camera streams.'**
+  String get projectVideo;
 
-  /// No description provided for @madeWithLove.
+  /// No description provided for @projectGo2rtcMultiSource.
   ///
   /// In en, this message translates to:
-  /// **'Made with ❤️ using Flutter'**
-  String get madeWithLove;
+  /// **'Pull request to go2rtc, a popular camera streaming server: create a stream from several RTSP sources in a single API call, no config file needed.'**
+  String get projectGo2rtcMultiSource;
 
-  /// No description provided for @changeLanguage.
+  /// No description provided for @projectGo2rtcSnapshot.
   ///
   /// In en, this message translates to:
-  /// **'Change Language'**
-  String get changeLanguage;
+  /// **'Fixed /api/frame.jpeg snapshots for RTSP cameras added on the fly with ?src=, which failed for cameras that need fragment-implied config.'**
+  String get projectGo2rtcSnapshot;
 
-  /// No description provided for @polish.
+  /// No description provided for @projectEasySidemenu.
   ///
   /// In en, this message translates to:
-  /// **'Polish'**
-  String get polish;
+  /// **'Fix in the easy_sidemenu Flutter package: menu items were not removed correctly from the widget tree.'**
+  String get projectEasySidemenu;
 
-  /// No description provided for @english.
+  /// No description provided for @privateWork.
   ///
   /// In en, this message translates to:
-  /// **'English'**
-  String get english;
-
-  /// No description provided for @aboutMeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'About Me'**
-  String get aboutMeTitle;
-
-  /// No description provided for @aboutMeDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m a passionate mobile technology enthusiast with years of experience in creating Flutter applications. I specialize in transforming ideas into functional, beautiful mobile applications.'**
-  String get aboutMeDescription;
-
-  /// No description provided for @mySkillsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My Skills'**
-  String get mySkillsTitle;
-
-  /// No description provided for @interestsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Interests'**
-  String get interestsTitle;
-
-  /// No description provided for @flutterDevelopmentInterest.
-  ///
-  /// In en, this message translates to:
-  /// **'Flutter Development'**
-  String get flutterDevelopmentInterest;
-
-  /// No description provided for @uiUxDesignInterest.
-  ///
-  /// In en, this message translates to:
-  /// **'UI/UX Design'**
-  String get uiUxDesignInterest;
-
-  /// No description provided for @mobileAppsInterest.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile Apps'**
-  String get mobileAppsInterest;
-
-  /// No description provided for @problemSolvingInterest.
-  ///
-  /// In en, this message translates to:
-  /// **'Problem Solving'**
-  String get problemSolvingInterest;
-
-  /// No description provided for @techInnovationInterest.
-  ///
-  /// In en, this message translates to:
-  /// **'Tech Innovation'**
-  String get techInnovationInterest;
-
-  /// No description provided for @codeQualityInterest.
-  ///
-  /// In en, this message translates to:
-  /// **'Code Quality'**
-  String get codeQualityInterest;
-
-  /// No description provided for @copyrightText.
-  ///
-  /// In en, this message translates to:
-  /// **'Copyright © 2024 Portfolio'**
-  String get copyrightText;
-
-  /// No description provided for @allRightsReserved.
-  ///
-  /// In en, this message translates to:
-  /// **'All rights reserved'**
-  String get allRightsReserved;
-
-  /// No description provided for @madeWithText.
-  ///
-  /// In en, this message translates to:
-  /// **'Made with'**
-  String get madeWithText;
-
-  /// No description provided for @usingFlutterText.
-  ///
-  /// In en, this message translates to:
-  /// **'using Flutter'**
-  String get usingFlutterText;
-
-  /// No description provided for @flutterSkillDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Cross-platform mobile development with Dart. Creating modern iOS, Android, web, Linux, Windows, macOS, embedded applications.'**
-  String get flutterSkillDescription;
-
-  /// No description provided for @cppSkillDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Performance-critical applications, system programming, embedded systems.'**
-  String get cppSkillDescription;
-
-  /// No description provided for @golangSkillDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Concurrent programming, microservices, cloud-native development, backend APIs.'**
-  String get golangSkillDescription;
-
-  /// No description provided for @linuxSkillDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'System administration, shell scripting, server management.'**
-  String get linuxSkillDescription;
-
-  /// No description provided for @embeddedSkillDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Microcontrollers, IoT devices, real-time systems, firmware development, hardware integration.'**
-  String get embeddedSkillDescription;
+  /// **'commercial'**
+  String get privateWork;
 
   /// No description provided for @contactTitle.
   ///
   /// In en, this message translates to:
-  /// **'Get in touch'**
+  /// **'Let\'s build something'**
   String get contactTitle;
 
-  /// No description provided for @contactSubtitle.
+  /// No description provided for @copyEmail.
   ///
   /// In en, this message translates to:
-  /// **'Always open to new opportunities and interesting projects'**
-  String get contactSubtitle;
-
-  /// No description provided for @findMeOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Or find me on'**
-  String get findMeOn;
+  /// **'Copy email'**
+  String get copyEmail;
 
   /// No description provided for @emailCopied.
   ///
   /// In en, this message translates to:
-  /// **'Email copied to clipboard!'**
+  /// **'Email copied to clipboard'**
   String get emailCopied;
 
-  /// No description provided for @clickToCopy.
+  /// No description provided for @changeLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Click to copy'**
-  String get clickToCopy;
+  /// **'Change language'**
+  String get changeLanguage;
 
-  /// No description provided for @location.
+  /// No description provided for @menu.
   ///
   /// In en, this message translates to:
-  /// **'Location'**
-  String get location;
-
-  /// No description provided for @polandKrakow.
-  ///
-  /// In en, this message translates to:
-  /// **'Poland, Kraków'**
-  String get polandKrakow;
-
-  /// No description provided for @openToRemote.
-  ///
-  /// In en, this message translates to:
-  /// **'Open to remote work'**
-  String get openToRemote;
-
-  /// No description provided for @copyrightFullText.
-  ///
-  /// In en, this message translates to:
-  /// **'© 2024 Łukasz Górkiewicz. All rights reserved.'**
-  String get copyrightFullText;
+  /// **'Menu'**
+  String get menu;
 }
 
 class _AppLocalizationsDelegate
@@ -438,8 +276,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

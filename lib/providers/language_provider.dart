@@ -1,107 +1,44 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:universal_html/html.dart' as html;
-import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
 
 class LanguageProvider extends ChangeNotifier {
-  Locale _locale = const Locale('en'); // Domyślnie angielski
+  LanguageProvider._(this._locale);
+
+  static const _prefsKey = 'language';
+
+  static const List<Locale> supportedLocales = [Locale('en'), Locale('pl')];
+
+  Locale _locale;
 
   Locale get locale => _locale;
 
-  static const List<Locale> supportedLocales = [
-    Locale('pl'),
-    Locale('en'),
-  ];
-
-  LanguageProvider() {
-    _loadLanguage();
-  }
-
-  void _loadLanguage() async {
+  /// Resolves the saved language, falling back to the browser/system locale,
+  /// so the first frame is already rendered in the right language.
+  static Future<LanguageProvider> load() async {
+    String? saved;
     try {
       final prefs = await SharedPreferences.getInstance();
-      final savedLanguage = prefs.getString('language');
-
-      if (savedLanguage != null) {
-        _locale = Locale(savedLanguage);
-        notifyListeners();
-      } else {
-        // Wykryj język z systemu
-        String detectedLanguage = 'en'; // domyślnie angielski
-
-        if (kIsWeb) {
-          // Na web używamy navigator
-          final browserLanguage =
-              html.window.navigator.language?.toLowerCase() ?? '';
-          if (browserLanguage.startsWith('pl')) {
-            detectedLanguage = 'pl';
-          }
-        } else {
-          // Na desktop/mobile używamy locale systemu
-          try {
-            final systemLocale = Platform.localeName.toLowerCase();
-            if (systemLocale.startsWith('pl')) {
-              detectedLanguage = 'pl';
-            }
-          } catch (e) {
-            // Fallback jeśli nie można wykryć locale systemu
-            print('Nie można wykryć locale systemu: $e');
-          }
-        }
-
-        _locale = Locale(detectedLanguage);
-        // Zapisz wykryty język
-        await prefs.setString('language', _locale.languageCode);
-        notifyListeners();
-      }
-    } catch (e) {
-      // Fallback do angielskiego w przypadku błędu
-      _locale = const Locale('en');
-      notifyListeners();
+      saved = prefs.getString(_prefsKey);
+    } catch (_) {
+      // Storage can be unavailable (e.g. private mode); use the system locale.
     }
+    final code =
+        saved ?? WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    return LanguageProvider._(Locale(code == 'pl' ? 'pl' : 'en'));
   }
 
-  void changeLanguage(Locale locale) async {
-    print('🌍 Zmiana języka na: ${locale.languageCode}'); // Debug
+  Future<void> toggle() =>
+      changeLanguage(Locale(_locale.languageCode == 'pl' ? 'en' : 'pl'));
 
-    if (_locale == locale) {
-      print('🌍 Język już ustawiony na: ${locale.languageCode}');
-      return;
-    }
-
+  Future<void> changeLanguage(Locale locale) async {
+    if (_locale == locale) return;
     _locale = locale;
+    notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('language', locale.languageCode);
-      print('🌍 Język zapisany w SharedPreferences: ${locale.languageCode}');
-    } catch (e) {
-      print('🌍 Błąd zapisywania języka: $e');
-    }
-
-    notifyListeners();
-    print('🌍 notifyListeners() wywołane dla języka: ${locale.languageCode}');
-  }
-
-  String getLanguageName(Locale locale) {
-    switch (locale.languageCode) {
-      case 'pl':
-        return 'Polski';
-      case 'en':
-        return 'English';
-      default:
-        return 'Unknown';
-    }
-  }
-
-  String getLanguageFlag(Locale locale) {
-    switch (locale.languageCode) {
-      case 'pl':
-        return '🇵🇱';
-      case 'en':
-        return '🇬🇧';
-      default:
-        return '🌐';
+      await prefs.setString(_prefsKey, locale.languageCode);
+    } catch (_) {
+      // Not persisting the choice is acceptable.
     }
   }
 }

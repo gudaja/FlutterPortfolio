@@ -1,12 +1,9 @@
-
-# Optymalizowany Dockerfile dla Flutter Web
+# Optymalizowany Dockerfile dla Flutter Web (najpierw: flutter build web --release)
 FROM nginx:alpine
 
-# Kopiuj zbudowane pliki Flutter do nginx
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY ./build/web/ /usr/share/nginx/html/
 
-# Eksponuj port 80
 EXPOSE 80
 
-# Nginx startuje automatycznie
 CMD ["nginx", "-g", "daemon off;"]

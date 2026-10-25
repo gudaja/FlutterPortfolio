@@ -1,250 +1,250 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:animated_text_kit/animated_text_kit.dart';
-import 'package:portfolio/utils/custom_colors.dart';
-import 'package:portfolio/widgets/social_media_links.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../l10n/app_localizations.dart';
+import 'package:portfolio/data/portfolio_data.dart';
+import 'package:portfolio/l10n/app_localizations.dart';
+import 'package:portfolio/utils/app_theme.dart';
+import 'package:portfolio/widgets/primitives.dart';
 
-class HeroSection extends StatefulWidget {
-  final double width;
-  final VoidCallback? onProjectsPressed;
-  final VoidCallback? onContactPressed;
-
+class HeroSection extends StatelessWidget {
   const HeroSection({
     super.key,
-    required this.width,
-    this.onProjectsPressed,
-    this.onContactPressed,
+    required this.onProjectsPressed,
+    required this.onContactPressed,
   });
 
+  final VoidCallback onProjectsPressed;
+  final VoidCallback onContactPressed;
+
   @override
-  State<HeroSection> createState() => _HeroSectionState();
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final compact = width < AppLayout.compact;
+
+    final intro = _Intro(
+      titleSize: compact
+          ? (width * 0.085).clamp(26.0, 44.0)
+          : (width * 0.05).clamp(36.0, 60.0),
+      onProjectsPressed: onProjectsPressed,
+      onContactPressed: onContactPressed,
+    );
+
+    return ContentWidth(
+      child: Padding(
+        padding: EdgeInsets.only(top: compact ? 56 : 96, bottom: 80),
+        child: compact
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  intro,
+                  const SizedBox(height: 40),
+                  const _StatusTerminal(),
+                ],
+              )
+            : Row(
+                children: [
+                  Expanded(child: intro),
+                  const SizedBox(width: 48),
+                  const Expanded(child: _StatusTerminal()),
+                ],
+              ),
+      ),
+    );
+  }
 }
 
-class _HeroSectionState extends State<HeroSection>
-    with TickerProviderStateMixin {
-  late AnimationController _fadeController;
-  late AnimationController _slideController;
-  late AnimationController _particleController;
-  late Animation<double> _fadeAnimation;
-  late Animation<Offset> _slideAnimation;
+class _Intro extends StatelessWidget {
+  const _Intro({
+    required this.titleSize,
+    required this.onProjectsPressed,
+    required this.onContactPressed,
+  });
+
+  final double titleSize;
+  final VoidCallback onProjectsPressed;
+  final VoidCallback onContactPressed;
 
   @override
-  void initState() {
-    super.initState();
-    _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    );
-    _slideController = AnimationController(
-      duration: const Duration(milliseconds: 2000),
-      vsync: this,
-    );
-    _particleController = AnimationController(
-      duration: const Duration(milliseconds: 5000),
-      vsync: this,
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final titleStyle = AppText.mono.copyWith(
+      fontSize: titleSize,
+      fontWeight: FontWeight.w700,
+      height: 1.08,
+      letterSpacing: -0.02 * titleSize,
+      color: AppColors.heading,
     );
 
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeInOut,
-    ));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '\$ whoami',
+          style: AppText.mono.copyWith(color: AppColors.accent),
+        ),
+        const SizedBox(height: 28),
+        Semantics(
+          header: true,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: l10n.heroTitle),
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.baseline,
+                  baseline: TextBaseline.alphabetic,
+                  child: BlinkingCursor(
+                    child: Text(
+                      '_',
+                      style: titleStyle.copyWith(color: AppColors.accent),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            style: titleStyle,
+          ),
+        ),
+        const SizedBox(height: 28),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Text(
+            l10n.heroDescription,
+            style: AppText.body.copyWith(fontSize: 18, height: 1.6),
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            CommandButton(
+              label: './projects',
+              onPressed: onProjectsPressed,
+              variant: CommandButtonVariant.filled,
+            ),
+            CommandButton(label: './contact', onPressed: onContactPressed),
+          ],
+        ),
+      ],
+    );
+  }
+}
 
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 1),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideController,
-      curve: Curves.elasticOut,
-    ));
+/// Fake terminal window printing `status.yaml` line by line.
+class _StatusTerminal extends StatefulWidget {
+  const _StatusTerminal();
 
-    _fadeController.forward();
-    _slideController.forward();
-    _particleController.repeat(); // Nieskończona animacja!
+  @override
+  State<_StatusTerminal> createState() => _StatusTerminalState();
+}
+
+class _StatusTerminalState extends State<_StatusTerminal> {
+  Timer? _timer;
+  int _shownLines = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_timer != null || _shownLines > 0) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _shownLines = 1 << 10;
+      return;
+    }
+    _timer = Timer.periodic(const Duration(milliseconds: 160), (timer) {
+      setState(() => _shownLines++);
+      if (_shownLines > 12) timer.cancel();
+    });
   }
 
   @override
   void dispose() {
-    _fadeController.dispose();
-    _slideController.dispose();
-    _particleController.dispose();
+    _timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    const years = PortfolioData.yearsOfExperience;
+
+    final lines = <Widget>[
+      _command('cat status.yaml'),
+      _keyValue('location', PortfolioData.location),
+      _keyValue('remote', l10n.remoteOpen, valueColor: AppColors.amber),
+      _keyValue('stack', '[${PortfolioData.statusStack.join(', ')}]'),
+      if (years != null) ...[
+        const SizedBox(height: 8),
+        _command('uptime'),
+        Text(l10n.uptimeYears(years), style: AppText.mono),
+      ],
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          Text('\$ ', style: AppText.mono.copyWith(color: AppColors.accent)),
+          BlinkingCursor(
+            child: Container(width: 9, height: 18, color: AppColors.accent),
+          ),
+        ],
+      ),
+    ];
 
     return Container(
-      width: widget.width,
-      height: MediaQuery.of(context).size.height,
-      decoration: const BoxDecoration(
-        gradient: CustomColors.backgroundGradient,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(10),
       ),
-      child: Stack(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Animated background particles
-          ...List.generate(20, (index) => _buildParticle(index)),
-
-          // Main content
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Animated greeting
-                  FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: ShaderMask(
-                      shaderCallback: (bounds) =>
-                          CustomColors.primaryGradient.createShader(bounds),
-                      child: Text(
-                        l10n.hello,
-                        style: GoogleFonts.inter(
-                          fontSize: widget.width > 768 ? 24 : 18,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: const BoxDecoration(
+              border: Border(bottom: BorderSide(color: AppColors.border)),
+            ),
+            child: Row(
+              children: [
+                for (var i = 0; i < 3; i++) ...[
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: const BoxDecoration(
+                      color: AppColors.borderStrong,
+                      shape: BoxShape.circle,
                     ),
                   ),
-
-                  const SizedBox(height: 16),
-
-                  // Animated name
-                  SlideTransition(
-                    position: _slideAnimation,
-                    child: ShaderMask(
-                      shaderCallback: (bounds) =>
-                          CustomColors.primaryGradient.createShader(bounds),
-                      child: Text(
-                        l10n.iAm,
-                        style: GoogleFonts.inter(
-                          fontSize: widget.width > 768 ? 64 : 48,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          height: 1.1,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  // Animated typewriter text
-                  FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: Container(
-                      height: 60,
-                      alignment: Alignment.center,
-                      child: AnimatedTextKit(
-                        animatedTexts: [
-                          TypewriterAnimatedText(
-                            l10n.flutterDeveloper,
-                            textStyle: GoogleFonts.inter(
-                              fontSize: widget.width > 768 ? 32 : 24,
-                              fontWeight: FontWeight.w600,
-                              color: CustomColors.secondary,
-                            ),
-                            speed: const Duration(milliseconds: 100),
-                          ),
-                          TypewriterAnimatedText(
-                            l10n.mobileAppCreator,
-                            textStyle: GoogleFonts.inter(
-                              fontSize: widget.width > 768 ? 32 : 24,
-                              fontWeight: FontWeight.w600,
-                              color: CustomColors.accent,
-                            ),
-                            speed: const Duration(milliseconds: 100),
-                          ),
-                          TypewriterAnimatedText(
-                            l10n.uiUxEnthusiast,
-                            textStyle: GoogleFonts.inter(
-                              fontSize: widget.width > 768 ? 32 : 24,
-                              fontWeight: FontWeight.w600,
-                              color: CustomColors.purple,
-                            ),
-                            speed: const Duration(milliseconds: 100),
-                          ),
-                        ],
-                        repeatForever: true,
-                        pause: const Duration(milliseconds: 1000),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 32),
-
-                  // Description
-                  FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: Container(
-                      constraints: const BoxConstraints(maxWidth: 600),
-                      child: Text(
-                        l10n.heroDescription,
-                        style: GoogleFonts.inter(
-                          fontSize: widget.width > 768 ? 18 : 16,
-                          color: CustomColors.textSecondary,
-                          height: 1.6,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 48),
-
-                  // CTA Buttons
-                  SlideTransition(
-                    position: _slideAnimation,
-                    child: Wrap(
-                      spacing: 16,
-                      runSpacing: 16,
-                      children: [
-                        _buildCTAButton(
-                          l10n.viewProjects,
-                          CustomColors.primaryGradient,
-                          widget.onProjectsPressed ?? () {},
-                        ),
-                        _buildCTAButton(
-                          l10n.contactMe,
-                          CustomColors.secondaryGradient,
-                          widget.onContactPressed ?? () {},
-                          outlined: true,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 32),
-
-                  // Social Media Links
-                  FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: Column(
-                      children: [
-                        Text(
-                          l10n.findMeOnline,
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            color: CustomColors.textSecondary,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        const SocialMediaLinks(
-                          iconSize: 28,
-                        ),
-                      ],
-                    ),
-                  ),
+                  const SizedBox(width: 8),
                 ],
-              ),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    'lukasz@u#-dev: ~',
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.mono.copyWith(
+                      fontSize: 13,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < lines.length; i++)
+                  AnimatedOpacity(
+                    opacity: i < _shownLines ? 1 : 0,
+                    duration: const Duration(milliseconds: 120),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: lines[i],
+                    ),
+                  ),
+              ],
             ),
           ),
         ],
@@ -252,81 +252,29 @@ class _HeroSectionState extends State<HeroSection>
     );
   }
 
-  Widget _buildParticle(int index) {
-    return AnimatedBuilder(
-      animation: _particleController,
-      builder: (context, child) {
-        final screenHeight = MediaQuery.of(context).size.height;
-        final progress = (_particleController.value + index * 0.1) % 1.0;
-        final yPosition = -50 + (screenHeight + 100) * progress;
-
-        return Positioned(
-          left: (index * 45.0) % widget.width,
-          top: yPosition,
-          child: Container(
-            width: 3 + (index % 3).toDouble(),
-            height: 3 + (index % 3).toDouble(),
-            decoration: BoxDecoration(
-              color: CustomColors.primary.withOpacity(0.4 - (index % 4) * 0.05),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: CustomColors.primary.withOpacity(0.3),
-                  blurRadius: 6,
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildCTAButton(
-    String text,
-    LinearGradient gradient,
-    VoidCallback onPressed, {
-    bool outlined = false,
-  }) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: outlined ? null : gradient,
-        border:
-            outlined ? Border.all(color: CustomColors.primary, width: 2) : null,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: outlined
-            ? null
-            : [
-                BoxShadow(
-                  color: CustomColors.primary.withOpacity(0.3),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(30),
-          onTap: onPressed,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 32,
-              vertical: 16,
-            ),
-            child: Text(
-              text,
-              style: GoogleFonts.inter(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: outlined
-                    ? CustomColors.primary
-                    : CustomColors.darkBackground,
-              ),
-            ),
-          ),
+  Widget _command(String command) => Text.rich(
+    TextSpan(
+      children: [
+        const TextSpan(
+          text: '\$ ',
+          style: TextStyle(color: AppColors.accent),
         ),
-      ),
-    );
-  }
+        TextSpan(text: command),
+      ],
+    ),
+    style: AppText.mono,
+  );
+
+  Widget _keyValue(String key, String value, {Color? valueColor}) => Text.rich(
+    TextSpan(
+      children: [
+        TextSpan(text: '$key: '),
+        TextSpan(
+          text: value,
+          style: TextStyle(color: valueColor ?? AppColors.text),
+        ),
+      ],
+    ),
+    style: AppText.mono.copyWith(color: AppColors.muted),
+  );
 }

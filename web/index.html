@@ -1,110 +1,128 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+  <!-- Replaced by the value of `flutter build web --base-href`. -->
+  <base href="$FLUTTER_BASE_HREF">
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Łukasz Górkiewicz — software engineer from Kraków. Flutter, Go, C++, Linux and embedded.">
+  <meta name="theme-color" content="#0B0E11">
+  <meta name="color-scheme" content="dark">
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="u#-dev">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <title>u#-dev · Łukasz Górkiewicz</title>
 
+  <!-- Start downloading the app while the splash is on screen. -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="assets/assets/fonts/JetBrainsMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
-    <meta charset="UTF-8">
-    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-    <meta name="description" content="I'm developing embedded,mobile,frontend and backend applications">
+  <style>
+    @font-face {
+      font-family: 'JetBrains Mono Splash';
+      src: url('assets/assets/fonts/JetBrainsMono-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
 
-    <!-- iOS meta tags & icons -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="apple-mobile-web-app-title" content="u#-dev">
-    <link rel="apple-touch-icon" href="icons/Icon-192.png">
-    
-    
-    <!-- Favicon -->
-    <link rel="shorcut icon" href="favicon.ico" type"image/x-icon">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0B0E11;
+    }
 
-    <title>u#-dev</title>
-    <link rel="manifest" href="manifest.json">
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: #0B0E11;
+      color: #D7DEE5;
+      font-family: 'JetBrains Mono Splash', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      transition: opacity 300ms ease;
+    }
+
+    #splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash .logo {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    #splash .logo span {
+      color: #7EE787;
+    }
+
+    #splash .bar {
+      width: 180px;
+      height: 3px;
+      border-radius: 3px;
+      background: #26303A;
+      overflow: hidden;
+    }
+
+    #splash .bar::after {
+      content: '';
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 3px;
+      background: #7EE787;
+      animation: splash-bar 1.2s ease-in-out infinite;
+    }
+
+    @keyframes splash-bar {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #splash .bar::after { animation: none; width: 100%; opacity: 0.5; }
+    }
+  </style>
 </head>
 
 <body>
-    <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-    <script>
-        var serviceWorkerVersion = null;
-        var scriptLoaded = false;
+  <div id="splash" role="status" aria-label="Loading">
+    <div class="logo"><span>u#</span>-dev</div>
+    <div class="bar"></div>
+  </div>
 
-        function loadMainDartJs() {
-            if (scriptLoaded) {
-                return;
-            }
-            scriptLoaded = true;
-            var scriptTag = document.createElement('script');
-            scriptTag.src = 'main.dart.js';
-            scriptTag.type = 'application/javascript';
-            document.body.append(scriptTag);
-        }
+  <noscript>
+    <p style="color:#D7DEE5;font-family:monospace;text-align:center">This site needs JavaScript.</p>
+  </noscript>
 
-        if ('serviceWorker' in navigator) {
-            // Service workers are supported. Use them.
-            window.addEventListener('load', function() {
-                // Wait for registration to finish before dropping the <script> tag.
-                // Otherwise, the browser will load the script multiple times,
-                // potentially different versions.
-                var serviceWorkerUrl = 'flutter_service_worker.js?v=' + serviceWorkerVersion;
-                navigator.serviceWorker.register(serviceWorkerUrl)
-                    .then((reg) => {
-                        function waitForActivation(serviceWorker) {
-                            serviceWorker.addEventListener('statechange', () => {
-                                if (serviceWorker.state == 'activated') {
-                                    console.log('Installed new service worker.');
-                                    loadMainDartJs();
-                                }
-                            });
-                        }
-                        if (!reg.active && (reg.installing || reg.waiting)) {
-                            // No active web worker and we have installed or are installing
-                            // one for the first time. Simply wait for it to activate.
-                            waitForActivation(reg.installing || reg.waiting);
-                        } else if (!reg.active.scriptURL.endsWith(serviceWorkerVersion)) {
-                            // When the app updates the serviceWorkerVersion changes, so we
-                            // need to ask the service worker to update.
-                            console.log('New service worker available.');
-                            reg.update();
-                            waitForActivation(reg.installing);
-                        } else {
-                            // Existing service worker is still good.
-                            console.log('Loading app from service worker.');
-                            loadMainDartJs();
-                        }
-                    });
+  <script>
+    // The engine fires this once Flutter has painted its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('hidden');
+      setTimeout(function () { splash.remove(); }, 400);
+    }, { once: true });
 
-                // If service worker doesn't succeed in a reasonable amount of time,
-                // fallback to plaint <script> tag.
-                setTimeout(() => {
-                    if (!scriptLoaded) {
-                        console.warn(
-                            'Failed to load app from service worker. Falling back to plain <script> tag.',
-                        );
-                        loadMainDartJs();
-                    }
-                }, 4000);
-            });
-        } else {
-            // Service workers not supported. Just drop the <script> tag.
-            loadMainDartJs();
-        }
-    </script>
+    // Older versions of this site registered a caching service worker that
+    // could keep serving a stale build. The app no longer uses one.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (registrations) {
+        registrations.forEach(function (registration) { registration.unregister(); });
+      });
+    }
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
-
 </html>

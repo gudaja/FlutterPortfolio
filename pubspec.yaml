@@ -3,30 +3,23 @@ description: This is my personal portfolio
 
 publish_to: "none"
 
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.8.0 <4.0.0"
 
 dependencies:
-  animated_text_kit: ^4.2.1
-  cupertino_icons: ^1.0.2
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_staggered_grid_view: ^0.4.1
-  flutter_svg: ^2.0.0
-  get: ^4.6.1
-  google_fonts: ^6.1.0
   intl: ^0.20.2
-  provider: ^6.1.1
-  shared_preferences: ^2.2.2
-  universal_html: ^2.0.8
-  url_launcher: ^6.0.15
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
 
 dev_dependencies:
-  flutter_lints: ^1.0.0
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
@@ -34,18 +27,18 @@ flutter:
   uses-material-design: true
   generate: true
 
-  assets:
-    - assets/images/logo.png
-    - assets/images/github.png
-    - assets/images/facebook.png
-    - assets/images/linkedIn.png
-    - assets/images/flutter.png
-    - assets/images/java.png
-    - assets/images/python.png
-    - assets/images/khalid.png
-    - assets/images/flutter_circle.png
-    - assets/images/java_circle.png
-    - assets/images/python_circle.png
-    - assets/images/backend_icon.png
-    - assets/images/cpp.png
-    - assets/images/go.png
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700

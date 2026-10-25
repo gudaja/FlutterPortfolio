@@ -9,168 +9,91 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get appTitle => 'Portfolio';
+  String get appTitle => 'u#-dev · Łukasz Górkiewicz';
 
   @override
-  String get hello => 'Cześć! 👋';
-
-  @override
-  String get iAm => 'Jestem [U#-dev]';
-
-  @override
-  String get flutterDeveloper => 'Flutter Developer';
-
-  @override
-  String get mobileAppCreator => 'Twórca Aplikacji Mobilnych';
-
-  @override
-  String get uiUxEnthusiast => 'Entuzjasta Linux';
+  String get heroTitle => 'Tworzę oprogramowanie od firmware po frontend';
 
   @override
   String get heroDescription =>
-      'Passion meets code. Tworzę nowoczesne aplikacje mobilne które łączą doskonały design z funkcjonalnością.';
+      'Łukasz Górkiewicz — programista z Krakowa. Aplikacje we Flutterze, serwisy w Go, wideo na żywo przez RTSP i WebRTC, C++ i embedded Linux na prawdziwym sprzęcie.';
 
   @override
-  String get viewProjects => 'Zobacz Projekty';
+  String get remoteOpen => 'otwarty';
 
   @override
-  String get contactMe => 'Skontaktuj się';
+  String uptimeYears(int years) {
+    return '$years lat dostarczania kodu';
+  }
 
   @override
-  String get findMeOnline => 'Znajdź mnie w sieci';
+  String get aboutText =>
+      'Lubię cały stos, aż do sprzętu: interfejs we Flutterze na ekranie dotykowym, serwis w Go za nim i firmware w C++ rozmawiający z czujnikami. Zależy mi na szybkim starcie, małych binarkach i kodzie, który następna osoba zrozumie.';
 
   @override
-  String get home => 'Start';
+  String get stackColumnName => 'nazwa';
 
   @override
-  String get about => 'O mnie';
+  String get stackColumnSince => 'od';
 
   @override
-  String get skills => 'Umiejętności';
+  String get stackColumnWhat => 'co z tym robię';
 
   @override
-  String get interests => 'Zainteresowania';
+  String get stackFlutter =>
+      'Aplikacje wieloplatformowe: iOS, Android, web, desktop i ekrany na embedded Linux';
 
   @override
-  String get contact => 'Kontakt';
+  String get stackCpp =>
+      'Kod systemowy i krytyczny wydajnościowo, platformy embedded';
 
   @override
-  String get aboutMe => 'O mnie';
+  String get stackGo =>
+      'Mikroserwisy, API backendowe, przetwarzanie współbieżne';
 
   @override
-  String get aboutDescription =>
-      'Jestem pasjonatem rozwoju aplikacji Flutter, który uwielbia tworzyć piękne i funkcjonalne aplikacje mobilne. Z doświadczeniem w rozwoju cross-platform, skupiam się na dostarczaniu wysokiej jakości rozwiązań zapewniających doskonałe doświadczenie użytkownika.';
+  String get stackVideo =>
+      'Wideo na żywo: kamery RTSP, WebRTC (STUN/TURN, sygnalizacja), go2rtc';
 
   @override
-  String get mySkills => 'Moje Umiejętności';
+  String get stackLinux =>
+      'Administracja systemami, narzędzia w shellu, serwery, Docker';
 
   @override
-  String get years => 'lat';
+  String get stackEmbedded =>
+      'Mikrokontrolery, urządzenia IoT, systemy czasu rzeczywistego, firmware';
 
   @override
-  String get experience => 'doświadczenia';
+  String get projectVideo =>
+      'Wideo w czasie rzeczywistym w aplikacji Flutter na Androida i Linuxa: WebRTC z sygnalizacją STOMP/WebSocket, STUN/TURN i relay przez chmurę oraz strumienie z kamer RTSP.';
 
   @override
-  String get madeWithLove => 'Stworzone z ❤️ przy użyciu Flutter';
+  String get projectGo2rtcMultiSource =>
+      'Pull request do go2rtc, popularnego serwera streamingu z kamer: tworzenie strumienia z kilku źródeł RTSP jednym wywołaniem API, bez pliku konfiguracyjnego.';
 
   @override
-  String get changeLanguage => 'Zmień Język';
+  String get projectGo2rtcSnapshot =>
+      'Naprawa snapshotów /api/frame.jpeg dla kamer RTSP dodawanych w locie przez ?src=, które nie działały dla kamer wymagających konfiguracji z fragmentu URL.';
 
   @override
-  String get polish => 'Polski';
+  String get projectEasySidemenu =>
+      'Poprawka w pakiecie Flutter easy_sidemenu: elementy menu nie były poprawnie usuwane z drzewa widgetów.';
 
   @override
-  String get english => 'Angielski';
+  String get privateWork => 'komercyjny';
 
   @override
-  String get aboutMeTitle => 'O mnie';
+  String get contactTitle => 'Zbudujmy coś razem';
 
   @override
-  String get aboutMeDescription =>
-      'Jestem pasjonatem technologii mobilnych z wieloletnim doświadczeniem w tworzeniu aplikacji Flutter. Specjalizuję się w przekształcaniu pomysłów w funkcjonalne, piękne aplikacje mobilne.';
+  String get copyEmail => 'Kopiuj email';
 
   @override
-  String get mySkillsTitle => 'Umiejętności';
+  String get emailCopied => 'Email skopiowany do schowka';
 
   @override
-  String get interestsTitle => 'Zainteresowania';
+  String get changeLanguage => 'Zmień język';
 
   @override
-  String get flutterDevelopmentInterest => 'Flutter Development';
-
-  @override
-  String get uiUxDesignInterest => 'UI/UX Design';
-
-  @override
-  String get mobileAppsInterest => 'Aplikacje Mobilne';
-
-  @override
-  String get problemSolvingInterest => 'Rozwiązywanie Problemów';
-
-  @override
-  String get techInnovationInterest => 'Innowacje Technologiczne';
-
-  @override
-  String get codeQualityInterest => 'Jakość Kodu';
-
-  @override
-  String get copyrightText => 'Copyright © 2024 Portfolio';
-
-  @override
-  String get allRightsReserved => 'Wszelkie prawa zastrzeżone';
-
-  @override
-  String get madeWithText => 'Stworzone z';
-
-  @override
-  String get usingFlutterText => 'przy użyciu Flutter';
-
-  @override
-  String get flutterSkillDescription =>
-      'Cross-platform mobile development z Dart. Tworzenie nowoczesnych aplikacji iOS , Android, web, Linux, windows, macos, embedded';
-
-  @override
-  String get cppSkillDescription =>
-      'Performance-critical applications, system programming, embedded systems.';
-
-  @override
-  String get golangSkillDescription =>
-      'Concurrent programming, microservices, cloud-native development, backend APIs.';
-
-  @override
-  String get linuxSkillDescription =>
-      'System administration, shell scripting, server management.';
-
-  @override
-  String get embeddedSkillDescription =>
-      'Mikrokontrolery, IoT devices, real-time systems, firmware development, hardware integration.';
-
-  @override
-  String get contactTitle => 'Skontaktuj się ze mną';
-
-  @override
-  String get contactSubtitle =>
-      'Zawsze otwarty na nowe możliwości i ciekawe projekty';
-
-  @override
-  String get findMeOn => 'Lub znajdź mnie na';
-
-  @override
-  String get emailCopied => 'Email skopiowany do schowka!';
-
-  @override
-  String get clickToCopy => 'Kliknij aby skopiować';
-
-  @override
-  String get location => 'Lokalizacja';
-
-  @override
-  String get polandKrakow => 'Polska, Kraków';
-
-  @override
-  String get openToRemote => 'Otwarty na pracę zdalną';
-
-  @override
-  String get copyrightFullText =>
-      '© 2024 Łukasz Górkiewicz. Wszelkie prawa zastrzeżone.';
+  String get menu => 'Menu';
 }

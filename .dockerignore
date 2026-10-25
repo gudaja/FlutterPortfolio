@@ -1,0 +1,6 @@
+# Obraz potrzebuje tylko zbudowanej strony i konfiguracji nginx.
+*
+!build/web
+!nginx.conf
+build/web/**/*.symbols
+build/web/.last_build_id
