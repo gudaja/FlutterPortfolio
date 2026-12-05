@@ -23,7 +23,7 @@ flutter test
 
 ```bash
 flutter build web --release
-./build.sh 2.0.0   # buduje obraz nginx (gzip, nginx.conf) i wypycha do docker.ukasz.eu
+./build.sh 2.0.1   # buduje obraz nginx (gzip, nginx.conf) i wypycha do docker.ukasz.eu
 ```
 
 Plan prac: [BACKLOG.md](BACKLOG.md).

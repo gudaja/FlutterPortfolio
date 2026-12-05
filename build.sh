@@ -1,8 +1,9 @@
 #!/bin/bash
+set -euo pipefail
 
 REGISTRY="docker.ukasz.eu"
 IMAGE="portfolio"
-VERSION=$1
+VERSION=${1:-}
 
 if [ -z "$VERSION" ]; then
     echo "Błąd: Nie podałeś wersji!"
@@ -13,9 +14,9 @@ fi
 FULL_NAME="$REGISTRY/$IMAGE:v$VERSION"
 
 echo "Budowanie obrazu: $FULL_NAME..."
-docker build -t $FULL_NAME .
+docker build --pull -t "$FULL_NAME" .
 
 echo "Wypychanie obrazu do rejestru..."
-docker push $FULL_NAME
+docker push "$FULL_NAME"
 
 echo "Gotowe!"
