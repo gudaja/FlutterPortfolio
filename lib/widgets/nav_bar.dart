@@ -4,12 +4,26 @@ import 'package:portfolio/providers/language_provider.dart';
 import 'package:portfolio/utils/app_theme.dart';
 import 'package:portfolio/widgets/primitives.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/link.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NavItem {
-  const NavItem(this.label, this.onTap);
+  const NavItem(this.label, VoidCallback this.onTap) : url = null;
+
+  /// Opens [url] in a new tab instead of scrolling the page.
+  const NavItem.link(this.label, String this.url) : onTap = null;
 
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final String? url;
+
+  void activate() {
+    if (url case final url?) {
+      launchUrl(Uri.parse(url), webOnlyWindowName: '_blank');
+    } else {
+      onTap!();
+    }
+  }
 }
 
 class NavBar extends StatelessWidget {
@@ -49,7 +63,7 @@ class NavBar extends StatelessWidget {
                   tooltip: l10n.menu,
                   icon: const Icon(Icons.menu_rounded, color: AppColors.text),
                   position: PopupMenuPosition.under,
-                  onSelected: (item) => item.onTap(),
+                  onSelected: (item) => item.activate(),
                   itemBuilder: (context) => [
                     for (final item in items)
                       PopupMenuItem(value: item, child: Text(item.label)),
@@ -112,8 +126,18 @@ class _NavLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final url = item.url;
+    if (url == null) return _button(item.onTap);
+    return Link(
+      uri: Uri.parse(url),
+      target: LinkTarget.blank,
+      builder: (context, followLink) => _button(followLink),
+    );
+  }
+
+  Widget _button(VoidCallback? onPressed) {
     return TextButton(
-      onPressed: item.onTap,
+      onPressed: onPressed,
       style: ButtonStyle(
         minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
         padding: const WidgetStatePropertyAll(

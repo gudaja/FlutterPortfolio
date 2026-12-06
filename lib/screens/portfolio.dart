@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/data/portfolio_data.dart';
 import 'package:portfolio/widgets/contact_section.dart';
 import 'package:portfolio/widgets/content_sections.dart';
 import 'package:portfolio/widgets/hero_section.dart';
@@ -51,6 +52,7 @@ class _PortfolioState extends State<Portfolio> {
           NavBar(
             onLogoTap: _scrollToTop,
             items: [
+              const NavItem.link('./sinum', PortfolioData.sinumDriveUrl),
               NavItem('./about', () => _scrollTo(_aboutKey)),
               NavItem('./stack', () => _scrollTo(_stackKey)),
               NavItem('./projects', () => _scrollTo(_projectsKey)),

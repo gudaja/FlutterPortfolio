@@ -48,6 +48,8 @@ abstract final class PortfolioData {
   static const String linkedInUrl =
       'https://www.linkedin.com/in/lukasz-gorkiewicz-82336991/';
   static const String location = 'Kraków, PL';
+  static const String sinumDriveUrl =
+      'https://drive.google.com/drive/folders/1axbcaqvwsbXVl5adOqbtfM86xot1DPBG?usp=drive_link';
 
   /// Shown as `$ uptime` in the hero terminal when set.
   static const int? yearsOfExperience = null;
